@@ -1,8 +1,8 @@
-# Login and logout UI testing
+# Testing (client, API, and end-to-end)
 
-This project uses **Vitest** with Testing Library for unit and integration-style
-tests. Vitest exposes a Jest-compatible assertion API and works directly with the
-Vite toolchain, which keeps configuration aligned with production builds.
+This project uses **Vitest** with Testing Library for the React client and
+**Vitest in a Node environment** for the reference authentication API. Cypress
+covers full login and logout journeys in a real browser.
 
 ## Commands
 
@@ -14,28 +14,46 @@ Vite toolchain, which keeps configuration aligned with production builds.
 | `npm run test:e2e` | Start the dev server, run Cypress headless, then shut down. |
 | `npm run cypress:open` | Open the Cypress interactive runner (manual debugging). |
 
-## What is covered
+## Client (Vitest + Testing Library)
 
 - **API helpers:** parsing error bodies from failed authentication responses.
-- **Login flow:** client-side validation, successful employee and administrator
-  logins (including navigation to the home route), and surfacing API errors in
-  an `aria-live` region.
+- **Login flow:** client-side validation (including password policy), successful
+  employee and administrator logins (including navigation to the home route), and
+  surfacing API errors in an `aria-live` region.
 - **Logout:** invoking the logout endpoint with the stored bearer token and
   clearing the browser session.
+- **Session bootstrap:** `AuthProvider` validates a restored token via
+  `getSession` when `LogoutButton` tests preload `sessionStorage` (mocked
+  network).
 
-Cypress exercises full **login and logout** journeys against a running Vite
-server, with `cypress-axe` checks on the login view (WCAG 2.0 Level A and AA
-rules) and again after a successful employee login on the home view. Network
-calls are stubbed with `cy.intercept`, including a 401 path with a JSON `message`
-field to confirm error feedback.
+## Reference authentication API (Vitest, Node)
 
-## Latest results (local)
+Suites under `server/` exercise the Express stack with **supertest** and an
+in-memory SQLite database:
 
-- `npm test` — all Vitest specs passing.
-- `npm run test:e2e` — all Cypress specs passing (Electron, headless).
+- **Unit:** password policy rules (`server/lib/validation.unit.test.mjs`).
+- **Integration:** login success and failure envelopes, role mismatch handling
+  (always `401` with a generic message), SQL-injection-shaped input rejected at
+  validation, JWT session round-trip, and logout revocation blocking further
+  `GET /api/auth/session` calls (`server/auth.integration.test.mjs`).
 
-Re-run `npm run test:coverage` before release to refresh the numeric coverage
-summary and HTML report. The most recent run on this branch reported roughly
-**81% line coverage** overall (Vitest + V8), with the highest density on UI
-components and pages; the raw `fetch` helpers in `src/api/auth.ts` are only
-partially exercised because network calls are mocked in higher-level tests.
+Security-related expectations are documented in [`docs/AUTH_API.md`](AUTH_API.md).
+
+## Cypress (E2E)
+
+Cypress exercises **login and logout** journeys against a running Vite server,
+with `cypress-axe` checks on the login view (WCAG 2.0 Level A and AA rules) and
+again after a successful employee login on the home view. Network calls are
+stubbed with `cy.intercept`, including a 401 path with a JSON `message` field
+to confirm error feedback.
+
+## Latest results (branch `tymeline-aesecure-backend-authentication-fe0a`)
+
+| Command | Result |
+| --- | --- |
+| `npm test` | 5 files, 18 tests, all passing. |
+| `npm run test:e2e` | 1 Cypress spec, 4 tests, all passing (Electron, headless). |
+| `npm run test:coverage` | Aggregate **~76%** statements / **~78%** lines (V8); server route module ~71% statements; `src/api/auth.ts` remains lower because most paths are covered via higher-level UI mocks rather than direct `fetch` tests. |
+
+Re-run `npm run test:coverage` before release to refresh the HTML report under
+`coverage/`.

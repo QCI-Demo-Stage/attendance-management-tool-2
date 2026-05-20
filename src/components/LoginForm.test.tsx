@@ -52,13 +52,13 @@ describe('LoginPage and login flow', () => {
       screen.getByRole('textbox', { name: /email/i }),
       'employee@example.com',
     )
-    await user.type(screen.getByLabelText(/^password/i), 'password12')
+    await user.type(screen.getByLabelText(/^password/i), 'Password12')
     await user.click(screen.getByRole('button', { name: /^sign in$/i }))
 
     await waitFor(() => {
       expect(authApi.login).toHaveBeenCalledWith({
         email: 'employee@example.com',
-        password: 'password12',
+        password: 'Password12',
         role: 'employee',
       })
     })
@@ -83,7 +83,7 @@ describe('LoginPage and login flow', () => {
 
     await user.click(screen.getByRole('radio', { name: /administrator/i }))
     await user.type(screen.getByRole('textbox', { name: /email/i }), 'admin@example.com')
-    await user.type(screen.getByLabelText(/^password/i), 'password12')
+    await user.type(screen.getByLabelText(/^password/i), 'Password12')
     await user.click(screen.getByRole('button', { name: /^sign in$/i }))
 
     await waitFor(() => {
@@ -104,7 +104,7 @@ describe('LoginPage and login flow', () => {
     renderApp()
 
     await user.type(screen.getByRole('textbox', { name: /email/i }), 'x@y.com')
-    await user.type(screen.getByLabelText(/^password/i), 'password12')
+    await user.type(screen.getByLabelText(/^password/i), 'Password12')
     await user.click(screen.getByRole('button', { name: /^sign in$/i }))
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid credentials')

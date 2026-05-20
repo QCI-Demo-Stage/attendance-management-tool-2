@@ -28,5 +28,9 @@ dist-ssr
 /cypress/videos
 /cypress/downloads
 
+# Local auth database (reference API)
+/data
+
 # Coverage
 coverage
+

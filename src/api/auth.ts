@@ -1,4 +1,4 @@
-import type { LoginRequest, LoginResponse } from '../types/auth'
+import type { LoginRequest, LoginResponse, SessionResponse } from '../types/auth'
 
 function getBaseUrl(): string {
   const raw = import.meta.env.VITE_API_BASE_URL
@@ -41,6 +41,22 @@ export async function login(request: LoginRequest): Promise<LoginResponse> {
     throw new Error(message)
   }
   return (await res.json()) as LoginResponse
+}
+
+export async function getSession(token: string): Promise<SessionResponse> {
+  const base = getBaseUrl()
+  const res = await fetch(`${base}/api/auth/session`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    credentials: 'include',
+  })
+  if (!res.ok) {
+    const message = await parseErrorBody(res)
+    throw new Error(message)
+  }
+  return (await res.json()) as SessionResponse
 }
 
 export async function logout(token: string): Promise<void> {
