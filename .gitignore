@@ -11,3 +11,7 @@ dist/
 build/
 .idea/
 *.log
+
+# Cypress artifacts
+cypress/videos/
+cypress/screenshots/
