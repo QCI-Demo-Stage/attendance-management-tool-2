@@ -11,3 +11,10 @@ dist/
 build/
 .idea/
 *.log
+
+# Cypress
+cypress/screenshots/
+cypress/downloads/
+
+# Coverage
+coverage/
