@@ -11,3 +11,5 @@ dist/
 build/
 .idea/
 *.log
+cypress/screenshots/
+cypress/downloads/

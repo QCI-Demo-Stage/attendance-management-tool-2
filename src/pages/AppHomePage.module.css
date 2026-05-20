@@ -1,0 +1,79 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.product {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.email {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.main:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.lead {
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.badgeEmployee,
+.badgeAdmin {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.badgeEmployee {
+  background: rgba(45, 156, 219, 0.15);
+  color: #8fd6ff;
+  border: 1px solid var(--accent-employee);
+}
+
+.badgeAdmin {
+  background: rgba(187, 107, 217, 0.15);
+  color: #e6c6ff;
+  border: 1px solid var(--accent-admin);
+}
