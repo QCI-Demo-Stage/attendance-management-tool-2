@@ -17,3 +17,7 @@ export interface LoginResponse {
   token: string
   user: AuthUser
 }
+
+export interface SessionResponse {
+  user: AuthUser
+}

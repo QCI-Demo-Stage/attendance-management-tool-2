@@ -15,6 +15,9 @@ describe('LogoutButton', () => {
   it('calls logout API and clears session', async () => {
     const user = userEvent.setup()
     const logoutSpy = vi.spyOn(authApi, 'logout').mockResolvedValue(undefined)
+    vi.spyOn(authApi, 'getSession').mockResolvedValue({
+      user: { id: '1', email: 'e@e.com', role: 'employee' },
+    })
 
     sessionStorage.setItem(
       'amt2_auth_session',

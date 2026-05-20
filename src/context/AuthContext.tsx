@@ -2,11 +2,16 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react'
-import { login as loginRequest, logout as logoutRequest } from '../api/auth'
+import {
+  getSession as getSessionRequest,
+  login as loginRequest,
+  logout as logoutRequest,
+} from '../api/auth'
 import type { AuthUser, LoginRequest } from '../types/auth'
 
 const SESSION_KEY = 'amt2_auth_session'
@@ -56,6 +61,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(initial?.token ?? null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [lastError, setLastError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const stored = readStoredSession()
+    if (!stored?.token) return
+    let cancelled = false
+    void (async () => {
+      try {
+        const { user } = await getSessionRequest(stored.token)
+        if (cancelled) return
+        setUser(user)
+        setToken(stored.token)
+        writeStoredSession({ token: stored.token, user })
+      } catch {
+        if (cancelled) return
+        setUser(null)
+        setToken(null)
+        writeStoredSession(null)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const clearError = useCallback(() => setLastError(null), [])
 

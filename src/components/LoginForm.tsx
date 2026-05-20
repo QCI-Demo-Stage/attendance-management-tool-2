@@ -15,6 +15,18 @@ function validateEmail(value: string): string | null {
 function validatePassword(value: string): string | null {
   if (!value) return 'Password is required.'
   if (value.length < 8) return 'Password must be at least 8 characters.'
+  if (!/[A-Z]/.test(value)) {
+    return 'Password must include at least one uppercase letter.'
+  }
+  if (!/[a-z]/.test(value)) {
+    return 'Password must include at least one lowercase letter.'
+  }
+  if (!/[0-9]/.test(value)) {
+    return 'Password must include at least one digit.'
+  }
+  if (value !== value.trim()) {
+    return 'Password must not have leading or trailing spaces.'
+  }
   return null
 }
 
@@ -152,7 +164,7 @@ export function LoginForm() {
             minLength={8}
           />
           <p id={`${formId}-password-hint`} className="field-hint">
-            Use at least 8 characters.
+            Use at least 8 characters with uppercase, lowercase, and a digit.
           </p>
           {passwordError ? (
             <p id={`${passwordId}-error`} className="field-error" role="alert">

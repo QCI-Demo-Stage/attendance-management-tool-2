@@ -29,7 +29,7 @@ describe('Login and logout flows', () => {
     }).as('logout')
 
     cy.get('input[name="email"]').type('employee@example.com')
-    cy.get('input[name="password"]').type('password123')
+    cy.get('input[name="password"]').type('Password123')
     cy.contains('button', 'Sign in').click()
     cy.wait('@login')
 
@@ -57,7 +57,7 @@ describe('Login and logout flows', () => {
 
     cy.contains('label', 'Administrator').click()
     cy.get('input[name="email"]').type('admin@example.com')
-    cy.get('input[name="password"]').type('password123')
+    cy.get('input[name="password"]').type('Password123')
     cy.contains('button', 'Sign in').click()
     cy.wait('@login')
 
@@ -72,7 +72,7 @@ describe('Login and logout flows', () => {
     }).as('login')
 
     cy.get('input[name="email"]').type('no@user.com')
-    cy.get('input[name="password"]').type('password123')
+    cy.get('input[name="password"]').type('Password123')
     cy.contains('button', 'Sign in').click()
     cy.wait('@login')
 
